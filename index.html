@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>System Check 💀❤️</title>
+
+<style>
+
+body {
+  margin: 0;
+  background: black;
+  color: #00ff9c;
+  font-family: monospace;
+  overflow: hidden;
+}
+
+/* Terminal */
+#terminal {
+  padding: 30px;
+  font-size: 16px;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+/* Center box */
+#finalBox {
+  display: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  background: #111;
+  border: 2px solid #00ff9c;
+  padding: 30px;
+  border-radius: 15px;
+  text-align: center;
+  width: 320px;
+  box-shadow: 0 0 30px #00ff9c;
+}
+
+h2 {
+  color: #ff4d6d;
+}
+
+/* Buttons */
+button {
+  padding: 10px 20px;
+  margin: 15px;
+  font-size: 16px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+#yes {
+  background: #ff4d6d;
+  color: white;
+}
+
+#no {
+  background: gray;
+  position: absolute;
+}
+
+/* Glitch */
+.glitch {
+  animation: glitch 0.8s infinite;
+}
+
+@keyframes glitch {
+  0% { text-shadow: 2px 0 red; }
+  25% { text-shadow: -2px 0 cyan; }
+  50% { text-shadow: 2px 0 magenta; }
+  75% { text-shadow: -2px 0 lime; }
+  100% { text-shadow: 2px 0 red; }
+}
+
+/* Heart rain */
+.heart {
+  position: absolute;
+  color: pink;
+  font-size: 20px;
+  animation: fall 4s linear infinite;
+}
+
+@keyframes fall {
+  0% { top: -10%; opacity: 1; }
+  100% { top: 110%; opacity: 0; }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="terminal"></div>
+
+<div id="finalBox">
+  <h2 class="glitch">SYSTEM ALERT ❤️</h2>
+
+  <p>
+    Low effort boyfriend detected.<br>
+    Upgrade required.
+  </p>
+
+  <h3>Will you be my forever Valentine?</h3>
+
+  <button id="yes" onclick="accept()">Obviously 😍</button>
+  <button id="no" onmouseover="escape()">No 😐</button>
+
+  <div id="result"></div>
+</div>
+
+<script>
+
+const terminal = document.getElementById("terminal");
+
+const lines = [
+  "Initializing girlfriend.exe...",
+  "Loading emotions...",
+  "Connecting to boyfriend server...",
+  "Access granted ✔",
+  "",
+  "Running loyalty scan...",
+  "Checking effort levels...",
+  "⚠ WARNING: Minimal romantic programming detected",
+  "",
+  "Injecting girlfriend upgrade...",
+  "Rewriting standards...",
+  "Installing premium love package...",
+  "",
+  "System ready.",
+  "Launching interface..."
+];
+
+let i = 0;
+
+function typeLine() {
+  if (i < lines.length) {
+    terminal.innerHTML += lines[i] + "\n";
+    i++;
+    setTimeout(typeLine, 600);
+  } else {
+    setTimeout(showFinal, 1000);
+  }
+}
+
+typeLine();
+
+/* Show final box */
+function showFinal() {
+  document.getElementById("finalBox").style.display = "block";
+}
+
+/* Escape No */
+function escape() {
+  const no = document.getElementById("no");
+
+  const x = Math.random() * (window.innerWidth - 100);
+  const y = Math.random() * (window.innerHeight - 50);
+
+  no.style.left = x + "px";
+  no.style.top = y + "px";
+}
+
+/* Yes clicked */
+function accept() {
+  document.getElementById("result").innerHTML =
+    "<br>❤️ Upgrade successful.<br>You’re officially stuck with me 😘🔥";
+
+  rainHearts();
+}
+
+/* Hearts */
+function rainHearts() {
+  for (let i = 0; i < 50; i++) {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💗";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration =
+      Math.random() * 3 + 2 + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 5000);
+  }
+}
+
+</script>
+
+</body>
+</html>
